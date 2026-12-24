@@ -36,17 +36,17 @@ p.lede{max-width:620px;margin:0 auto 22px;color:#4a5468}
 <h1>Verify a certificate</h1>
 <p class="lede">Enter the certificate number printed on the document, or scan its QR code.</p>
 <form onsubmit="go(event)">
-  <input id="q" placeholder="e.g. P2B042101" autocomplete="off" autocapitalize="characters">
+  <input id="q" placeholder="e.g. P2G082119" autocomplete="off" autocapitalize="characters">
   <button type="submit">Verify</button>
 </form>
 <div class="card"><div class="foot">
-  722 certificates issued by Bangladesh Industrial Technical Assistance Center.<br>
+  Certificates issued by Bangladesh Industrial Technical Assistance Center.<br>
   A certificate number that does not open a record was not issued by us.
 </div></div>
 <script>
 function go(e){
   e.preventDefault();
-  var v=document.getElementById('q').value.trim();
+  var v=document.getElementById('q').value.trim().replace(/[\/\\\s]+/g,'-');
   if(v) location.href='v/'+encodeURIComponent(v.toUpperCase())+'.html';
 }
 </script>
